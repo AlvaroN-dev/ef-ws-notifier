@@ -1,0 +1,12 @@
+# Build context is the workspace root so ef-shared-kafka is reachable.
+services:
+  ws-notifier:
+    build:
+      context: ..
+      dockerfile: ef-ws-notifier/Dockerfile
+    image: ef-ws-notifier:latest
+    env_file:
+      - .env
+    ports:
+      - "8200:8200"
+    restart: unless-stopped
